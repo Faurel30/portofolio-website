@@ -1,15 +1,15 @@
 import type { ReactNode } from "react";
 
 const SKILLS = [
+  "Web Development",
+  "Mobile App Development",
   "UI/UX Design",
-  "Design Systems",
-  "Prototyping & Motion",
-  "Frontend Development",
-  "TypeScript & React",
-  "Interaction Design",
-  "Performance Tuning",
-  "Accessibility",
-  "Visual Identity",
+  "Frontend Engineering",
+  "Backend & REST APIs",
+  "Database Design",
+  "Responsive Interfaces",
+  "API Integration",
+  "Deployment & Hosting",
 ];
 
 export function Skills(): ReactNode {

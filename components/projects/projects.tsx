@@ -1,27 +1,14 @@
-import {
-  ArrowRight,
-  Bot,
-  Compass,
-  Layers,
-  LineChart,
-  Sparkles,
-  Wand2,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
 
-/**
- * Project imagery below is mockup-only. All visuals are sourced from
- * Dribbble and credit belongs to the original creators on dribbble.com.
- * Replace these with your own work before shipping.
- */
-
-type Project = {
+export type Project = {
   id: string;
-  icon: ComponentType<{ className?: string }>;
+  icon?: ComponentType<{ className?: string }>;
+  iconImage?: string;
   iconLabel: string;
   title: string;
   description: string;
@@ -29,89 +16,69 @@ type Project = {
   imageRatio: number;
   image: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
+  imageBg?: string;
+  href?: string;
 };
 
 const PROJECTS: Project[] = [
   {
-    id: "loom",
-    icon: Sparkles,
-    iconLabel: "LOOM",
+    id: "seruni",
+    iconImage: "/projects/seruni-logo.jpg",
+    iconLabel: "Seruni",
     title:
-      "An AI writing companion that thinks alongside you, allowing you to capture ideas, edits, and drafts in one focused space.",
+      "A full-stack POS and business management web & Android app built for a food and beverage MSME.",
     description:
-      "I designed Loom, a focused writing surface where ideas, edits, and drafts coexist without the chat clutter.",
-    meta: "Design Engineer, 2024",
-    imageRatio: 752 / 497,
-    image:
-      "https://cdn.dribbble.com/userupload/46128964/file/b92b9d268dd928642ca94bd49e32923a.jpg?resize=752x497&vertical=center",
-    imageAlt: "Loom AI writing companion mockup",
+      "Streamlines cashier transactions with automatic stock updates, expense tracking, and real-time financial reports synced across devices.",
+    meta: "Full-Stack Developer · React, Express, MySQL, Capacitor · 2026",
+    imageRatio: 1024 / 527,
+    image: "/projects/seruni.png",
+    imageAlt: "Seruni business management app login screen",
+    href: "https://github.com/Faurel30/jus-seruni-app",
   },
   {
-    id: "atlas",
-    icon: Compass,
-    iconLabel: "Atlas Studio",
-    title: "A two week brand and product sprint for a creative studio.",
-    description:
-      "End to end identity, marketing site, and a small product surface designed to feel quietly confident across every touchpoint.",
-    meta: "Product & Brand Designer, 2025",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/24599416/file/original-1ae5075dcd129aebb16bdbca24b41ac7.png?resize=1024x768&vertical=center",
-    imageAlt: "Atlas Studio brand and product sprint mockup",
-  },
-  {
-    id: "rhythm",
-    icon: LineChart,
-    iconLabel: "Rhythm",
-    title: "Calm analytics for indie founders.",
-    description:
-      "A weekly digest that turns raw product data into a simple narrative. Built so you can read it on a Sunday with coffee.",
-    meta: "Founder & Designer, 2024",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/47357856/file/75841fa59f32f05ca6c5ddf02d08dfe6.png?resize=1024x768&vertical=center",
-    imageAlt: "Rhythm calm analytics mockup",
-  },
-  {
-    id: "groove",
-    icon: Wand2,
-    iconLabel: "Groove",
+    id: "training-it",
+    iconImage: "/projects/training-it-logo.jpg",
+    iconLabel: "Training.IT",
     title:
-      "Reimagining the booking flow for a music school, asisting thousands of students in finding the right lessons.",
+      "a website to help those of you who want to practice but don't know where to start",
     description:
-      "I led a redesign of the lesson booking experience, cutting drop off in half and making the schedule feel like a calendar people actually want to open.",
-    meta: "Lead Designer, 2023",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/43955214/file/original-d4cde1de803e84b97d8892e3444c04b0.png?resize=1024x768&vertical=center",
-    imageAlt: "Groove music school booking flow mockup",
+      "Features structured training programs, user authentication, and a dark-themed interface to guide daily workout progress.",
+    meta: "Web Developer · Fitness Platform · 2026",
+    imageRatio: 1024 / 528,
+    image: "/projects/training-it.jpg",
+    imageAlt: "Training.IT fitness platform landing page",
+    href: "https://github.com/Faurel30/Training.IT",
   },
   {
-    id: "fieldnote",
-    icon: Layers,
-    iconLabel: "Fieldnote",
+    id: "teras",
+    iconImage: "/projects/teras-logo.png",
+    iconLabel: "Teras",
     title:
-      "A pocket sized research tool for design teams that want to get out of their docs and into the world.",
+      "A website for managing tasks, schedules, and more, designed to help students stay organized.",
     description:
-      "Capture quotes, tag patterns, and synthesize themes in one place. The interface stays out of the way so the thinking can happen.",
-    meta: "Design Engineer, 2024",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/30310902/file/original-621e7fe47be9d11ee14544456c693bec.png?resize=1024x768&vertical=center",
-    imageAlt: "Fieldnote pocket sized research tool mockup",
+      "Combines task tracking, daily schedules, an academic calendar, and a reflective journal with Word export and dark mode.",
+    meta: "Frontend Developer · SvelteKit, Tailwind CSS, Bits UI, TypeScript · 2026",
+    imageRatio: 1024 / 524,
+    image: "/projects/teras.png",
+    imageAlt: "Teras student task and schedule management app login screen",
+    href: "https://github.com/Faurel30/TERAS-task-management",
   },
   {
-    id: "talkback",
-    icon: Bot,
-    iconLabel: "Talkback",
-    title: "A friendlier interface for talking to language models.",
+    id: "parve",
+    iconImage: "/projects/parve-logo.png",
+    iconLabel: "PARVE",
+    title:
+      "Digital valet parking, designed to save users time and not hassle.",
     description:
-      "An exploration of how AI chat could feel less like a terminal and more like a conversation with a curious friend.",
-    meta: "Independent Project, 2025",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/16560717/file/original-c6f745d50302d66609bfe080f99f5396.png?resize=1024x768&vertical=center",
-    imageAlt: "Talkback friendlier AI chat interface mockup",
+      "Connects user and valet officer apps with an admin dashboard—featuring live ticket countdowns, QR scanning, time extensions, a digital wallet, and atomic mall slot syncing.",
+    meta: "Full-Stack & Mobile Developer · Flutter, Dart, Supabase, PostgreSQL, JS · 2026",
+    imageRatio: 1024 / 528,
+    image: "/projects/parve.jpg",
+    imageAlt: "PARVE digital parking and valet mobile app screen",
+    imageFit: "contain",
+    imageBg: "#151410",
+    href: "https://github.com/Faurel30/PARVE---PEMROGRAMAN-MOBILE-PROJECT",
   },
 ];
 
@@ -135,13 +102,13 @@ export function Projects({
               My projects
             </h2>
             <p className="max-w-[33ch] text-[18px] leading-[1.45] tracking-tight text-foreground/65 sm:text-[20px]">
-              From playful experiments to thoughtful systems, a look at the
-              work I&rsquo;m proud to have shipped.
+              From small experiments to full-stack applications, a look at the
+              projects I&rsquo;m proud to have built.
             </p>
           </FadeIn>
         ) : null}
 
-        <div className="columns-1 gap-6 md:columns-2 md:gap-7">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 md:auto-rows-fr">
           {items.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
@@ -174,25 +141,48 @@ function ProjectCard({
   index: number;
 }): ReactNode {
   const Icon = project.icon;
-  return (
-    <FadeIn
-      delay={Math.min(index * 0.06, 0.3)}
-      className="mb-6 break-inside-avoid md:mb-7"
-    >
-      <article className="project-card flex cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
-        <header className="flex items-center gap-2.5 px-1 pt-2">
-          <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
+  const card = (
+    <article className="project-card flex h-full cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
+      <header className="flex items-center gap-2.5 px-1 pt-2">
+        <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-background">
+          {project.iconImage ? (
+            <Image
+              src={project.iconImage}
+              alt={`${project.iconLabel} logo`}
+              width={32}
+              height={32}
+              className="h-full w-full object-cover"
+            />
+          ) : Icon ? (
             <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
-          </span>
-          <span className="text-sm font-medium tracking-tight text-foreground">
-            {project.iconLabel}
-          </span>
-        </header>
+          ) : null}
+        </span>
+        <span className="text-sm font-medium tracking-tight text-foreground">
+          {project.iconLabel}
+        </span>
+      </header>
 
-        <div
-          className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
-          style={{ aspectRatio: project.imageRatio }}
-        >
+      <div
+        className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
+        style={{
+          aspectRatio: project.imageRatio,
+          backgroundColor: project.imageBg,
+        }}
+      >
+        {project.imageFit === "contain" ? (
+          <div className="project-card__image-inner flex items-center justify-center p-2.5">
+            <div className="relative h-full aspect-[645/1024] overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10">
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 200px, 40vw"
+                className="object-cover"
+                priority={index < 2}
+              />
+            </div>
+          </div>
+        ) : (
           <div className="project-card__image-inner">
             <Image
               src={project.image}
@@ -203,21 +193,38 @@ function ProjectCard({
               priority={index < 2}
             />
           </div>
-        </div>
+        )}
+      </div>
 
-        <div className="flex flex-col gap-2.5 px-1 pb-1">
-          <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
-            {project.title}
-          </h3>
-          <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
-            {project.description}
-          </p>
-        </div>
-
-        <p className="px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
-          {project.meta}
+      <div className="flex flex-col gap-2.5 px-1 pb-1">
+        <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
+          {project.title}
+        </h3>
+        <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
+          {project.description}
         </p>
-      </article>
+      </div>
+
+      <p className="mt-auto px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
+        {project.meta}
+      </p>
+    </article>
+  );
+
+  return (
+    <FadeIn delay={Math.min(index * 0.06, 0.3)} className="h-full">
+      {project.href ? (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="focus-ring block h-full rounded-3xl"
+        >
+          {card}
+        </a>
+      ) : (
+        card
+      )}
     </FadeIn>
   );
 }

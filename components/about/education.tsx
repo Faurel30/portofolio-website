@@ -3,25 +3,20 @@ import type { ReactNode } from "react";
 type Entry = {
   school: string;
   degree: string;
-  period: string;
+  detail: string;
   slug?: string;
 };
 
 const ENTRIES: Entry[] = [
   {
-    school: "Rhode Island School of Design",
-    degree: "BFA, Graphic Design",
-    period: "2013 – 2017",
+    school: "SMAS Islam PB Soedirman 2 Bekasi",
+    degree: "Senior High School",
+    detail: "Avg Score: 89",
   },
   {
-    school: "Stanford University",
-    degree: "HCI Certificate, d.school",
-    period: "2018",
-  },
-  {
-    school: "Bruno Simon's Three.js Journey",
-    degree: "WebGL & Shaders",
-    period: "2022",
+    school: "Universitas Esa Unggul",
+    degree: "Information Technology",
+    detail: "GPA: 3.75",
   },
 ];
 
@@ -37,7 +32,7 @@ export function Education(): ReactNode {
         <ul className="flex flex-col gap-2">
           {ENTRIES.map((entry) => (
             <li
-              key={`${entry.school}-${entry.period}`}
+              key={entry.school}
               className="bg-background border-foreground/5 flex items-center gap-4 rounded-3xl border p-2"
               style={{ minHeight: ROW_HEIGHT }}
             >
@@ -49,7 +44,7 @@ export function Education(): ReactNode {
                 <span className="text-foreground/65 mt-0.5 text-[14px] tracking-tight sm:text-[15px]">
                   {entry.degree}
                   <span className="text-foreground/30 mx-2">•</span>
-                  <span className="text-foreground/55">{entry.period}</span>
+                  <span className="text-foreground/55">{entry.detail}</span>
                 </span>
               </div>
             </li>

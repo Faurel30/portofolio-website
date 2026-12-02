@@ -5,61 +5,55 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState, type ReactNode } from "react";
 
 type Entry = {
-  company: string;
-  role: string;
-  period: string;
+  name: string;
+  description: string;
   slug?: string;
+  iconSrc?: string;
   brand?: string;
 };
 
 const ENTRIES: Entry[] = [
   {
-    company: "Linear",
-    role: "Senior Design Engineer",
-    period: "Mar 2024 – Present",
-    slug: "linear",
-    brand: "#5E6AD2",
+    name: "Figma",
+    description: "UI/UX Design & Prototyping",
+    slug: "figma",
+    brand: "#F24E1E",
   },
   {
-    company: "Vercel",
-    role: "Product Designer",
-    period: "Aug 2022 – Feb 2024",
+    name: "GitHub",
+    description: "Version Control & Code Collaboration",
+    slug: "github",
+    brand: "#181717",
+  },
+  {
+    name: "Canva",
+    description: "Visual Assets & Graphic Design",
+    iconSrc: "/canva.jpg",
+    brand: "#00C4CC",
+  },
+  {
+    name: "Vercel",
+    description: "Web Hosting & Deployment",
     slug: "vercel",
     brand: "#0a0a0a",
   },
   {
-    company: "Stripe",
-    role: "Design Engineer",
-    period: "Jun 2021 – Jul 2022",
-    slug: "stripe",
-    brand: "#635BFF",
+    name: "XAMPP",
+    description: "Local Server & MySQL Environment",
+    slug: "xampp",
+    brand: "#FB7A24",
   },
   {
-    company: "Figma",
-    role: "UI Engineer",
-    period: "Sep 2019 – May 2021",
-    slug: "figma",
-    brand: "#A259FF",
+    name: "Supabase",
+    description: "PostgreSQL Backend, Auth & Realtime",
+    slug: "supabase",
+    brand: "#3FCF8E",
   },
   {
-    company: "Notion",
-    role: "Product Designer",
-    period: "Jan 2018 – Aug 2019",
-    slug: "notion",
-    brand: "#111111",
-  },
-  {
-    company: "Airbnb",
-    role: "Design Intern",
-    period: "May 2017 – Dec 2017",
-    slug: "airbnb",
-    brand: "#FF5A5F",
-  },
-  {
-    company: "Freelance",
-    role: "Designer & Developer",
-    period: "2015 – 2017",
-    brand: "#0AE448",
+    name: "Firebase",
+    description: "Cloud Backend & Realtime Services",
+    slug: "firebase",
+    brand: "#DD2C00",
   },
 ];
 
@@ -67,7 +61,7 @@ const COLLAPSED_COUNT = 2.5;
 const ROW_HEIGHT = 64;
 const ROW_GAP = 8;
 
-export function Experience(): ReactNode {
+export function TechEcosystem(): ReactNode {
   const [open, setOpen] = useState(false);
   const collapsedHeight =
     Math.floor(COLLAPSED_COUNT) * ROW_HEIGHT +
@@ -78,7 +72,7 @@ export function Experience(): ReactNode {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-        Experience
+        Tech Ecosystem
       </h3>
       <div
         className={`border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative overflow-hidden rounded-4xl border px-2 pt-2 sm:px-4 sm:pt-4 ${
@@ -97,19 +91,17 @@ export function Experience(): ReactNode {
           <ul className="flex flex-col gap-2">
             {ENTRIES.map((entry) => (
               <li
-                key={`${entry.company}-${entry.period}`}
+                key={entry.name}
                 className="bg-background border-foreground/5 flex items-center gap-4 rounded-3xl border p-2"
                 style={{ minHeight: ROW_HEIGHT }}
               >
-                <CompanyLogo entry={entry} />
+                <ToolLogo entry={entry} />
                 <div className="flex min-w-0 flex-col">
                   <span className="text-foreground text-[17px] font-semibold tracking-tight sm:text-[18px]">
-                    {entry.company}
+                    {entry.name}
                   </span>
                   <span className="text-foreground/65 mt-0.5 text-[14px] tracking-tight sm:text-[15px]">
-                    {entry.role}
-                    <span className="text-foreground/30 mx-2">•</span>
-                    <span className="text-foreground/55">{entry.period}</span>
+                    {entry.description}
                   </span>
                 </div>
               </li>
@@ -166,18 +158,28 @@ export function Experience(): ReactNode {
   );
 }
 
-function CompanyLogo({ entry }: { entry: Entry }): ReactNode {
-  const initials = entry.company.charAt(0);
+function ToolLogo({ entry }: { entry: Entry }): ReactNode {
+  const initials = entry.name.charAt(0);
+  const hasImage = Boolean(entry.iconSrc || entry.slug);
   return (
     <span
       className="ring-foreground/8 inline-flex h-12 w-12 shrink-0 items-center justify-center bg-white ring-1 dark:ring-white/10"
       aria-hidden="true"
       style={{
         borderRadius: 14,
-        ...(entry.slug ? {} : { backgroundColor: entry.brand }),
+        ...(hasImage ? {} : { backgroundColor: entry.brand }),
       }}
     >
-      {entry.slug ? (
+      {entry.iconSrc ? (
+        <img
+          src={entry.iconSrc}
+          alt=""
+          width={28}
+          height={28}
+          className="h-7 w-7 rounded-full object-cover"
+          draggable={false}
+        />
+      ) : entry.slug ? (
         <img
           src={`https://cdn.simpleicons.org/${entry.slug}`}
           alt=""

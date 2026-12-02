@@ -8,26 +8,27 @@ type Chip = {
   slug: string;
   bg: string;
   fg: string;
+  border?: string;
   iconUrl?: string;
 };
 
 const CHIPS: Chip[] = [
+  { label: "JavaScript", slug: "javascript", bg: "#F7DF1E", fg: "#0a0a0a" },
+  { label: "React", slug: "react", bg: "#06B6D4", fg: "#ffffff" },
   {
-    label: "Figma",
-    slug: "figma",
-    bg: "#1f1f1f",
+    label: "Next.js",
+    slug: "nextdotjs",
+    bg: "#171717",
     fg: "#ffffff",
-    iconUrl: "https://svgl.app/library/figma.svg",
+    border: "#525252",
   },
-  { label: "React", slug: "react", bg: "#1FB6CB", fg: "#ffffff" },
-  { label: "Next.js", slug: "nextdotjs", bg: "#1f1f1f", fg: "#ffffff" },
-  { label: "TypeScript", slug: "typescript", bg: "#2F74C0", fg: "#ffffff" },
-  { label: "shadcn/ui", slug: "shadcnui", bg: "#5b54ff", fg: "#ffffff" },
-  { label: "Cursor", slug: "cursor", bg: "#111111", fg: "#ffffff" },
-  { label: "GSAP", slug: "gsap", bg: "#0AE448", fg: "#0a0a0a" },
-  { label: "GitHub", slug: "github", bg: "#181717", fg: "#ffffff" },
-  { label: "Vercel", slug: "vercel", bg: "#0a0a0a", fg: "#ffffff" },
-  { label: "Tailwind CSS", slug: "tailwindcss", bg: "#2BBCF5", fg: "#ffffff" },
+  { label: "Node.js", slug: "nodedotjs", bg: "#339933", fg: "#ffffff" },
+  { label: "PHP", slug: "php", bg: "#777BB4", fg: "#ffffff" },
+  { label: "Python", slug: "python", bg: "#3776AB", fg: "#ffffff" },
+  { label: "Flutter", slug: "flutter", bg: "#027DFD", fg: "#ffffff" },
+  { label: "Dart", slug: "dart", bg: "#0175C2", fg: "#ffffff" },
+  { label: "MySQL", slug: "mysql", bg: "#4479A1", fg: "#ffffff" },
+  { label: "PostgreSQL", slug: "postgresql", bg: "#336791", fg: "#ffffff" },
 ];
 
 const CHIP_RADIUS = 14;
@@ -274,6 +275,7 @@ function ChipPill({ chip }: { chip: Chip }): ReactNode {
         backgroundColor: chip.bg,
         color: chip.fg,
         borderRadius: `${CHIP_RADIUS}px`,
+        ...(chip.border ? { boxShadow: `inset 0 0 0 1px ${chip.border}` } : {}),
       }}
     >
       <span
