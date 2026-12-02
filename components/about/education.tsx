@@ -5,6 +5,7 @@ type Entry = {
   degree: string;
   detail: string;
   slug?: string;
+  iconSrc?: string;
 };
 
 const ENTRIES: Entry[] = [
@@ -12,11 +13,13 @@ const ENTRIES: Entry[] = [
     school: "SMAS Islam PB Soedirman 2 Bekasi",
     degree: "Senior High School",
     detail: "Avg Score: 89",
+    iconSrc: "/education/pb-soedirman.jpg",
   },
   {
     school: "Universitas Esa Unggul",
     degree: "Information Technology",
     detail: "GPA: 3.75",
+    iconSrc: "/education/esa-unggul.jpg",
   },
 ];
 
@@ -57,13 +60,27 @@ export function Education(): ReactNode {
 
 function SchoolLogo({ entry }: { entry: Entry }): ReactNode {
   const initials = entry.school.charAt(0);
+  const hasImage = Boolean(entry.iconSrc || entry.slug);
   return (
     <span
-      className="border-foreground/15 inline-flex h-12 w-12 shrink-0 items-center justify-center border"
+      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden ${
+        hasImage
+          ? "ring-foreground/8 bg-white p-1 ring-1 dark:ring-white/10"
+          : "border-foreground/15 border"
+      }`}
       aria-hidden="true"
       style={{ borderRadius: 14 }}
     >
-      {entry.slug ? (
+      {entry.iconSrc ? (
+        <img
+          src={entry.iconSrc}
+          alt=""
+          width={36}
+          height={36}
+          className="h-full w-full object-contain"
+          draggable={false}
+        />
+      ) : entry.slug ? (
         <img
           src={`https://cdn.simpleicons.org/${entry.slug}`}
           alt=""
