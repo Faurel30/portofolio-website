@@ -53,6 +53,7 @@ const PROJECTS: Project[] = [
     imageRatio: 1024 / 528,
     image: "/projects/training-it.jpg",
     imageAlt: "Training.IT fitness platform landing page",
+    liveUrl: "https://workoutapp.xo.je/",
     repoUrl: "https://github.com/Faurel30/Training.IT",
   },
   {
