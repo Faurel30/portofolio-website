@@ -1,4 +1,8 @@
-import { ArrowRight } from "lucide-react";
+"use client";
+
+import { ArrowRight, ExternalLink, Github, Globe, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,7 +22,8 @@ export type Project = {
   imageAlt: string;
   imageFit?: "cover" | "contain";
   imageBg?: string;
-  href?: string;
+  liveUrl?: string;
+  repoUrl?: string;
 };
 
 const PROJECTS: Project[] = [
@@ -34,7 +39,7 @@ const PROJECTS: Project[] = [
     imageRatio: 1024 / 527,
     image: "/projects/seruni.png",
     imageAlt: "Seruni business management app login screen",
-    href: "https://github.com/Faurel30/jus-seruni-app",
+    repoUrl: "https://github.com/Faurel30/jus-seruni-app",
   },
   {
     id: "training-it",
@@ -48,7 +53,7 @@ const PROJECTS: Project[] = [
     imageRatio: 1024 / 528,
     image: "/projects/training-it.jpg",
     imageAlt: "Training.IT fitness platform landing page",
-    href: "https://github.com/Faurel30/Training.IT",
+    repoUrl: "https://github.com/Faurel30/Training.IT",
   },
   {
     id: "teras",
@@ -59,10 +64,11 @@ const PROJECTS: Project[] = [
     description:
       "Combines task tracking, daily schedules, an academic calendar, and a reflective journal with Word export and dark mode.",
     meta: "Frontend Developer · SvelteKit, Tailwind CSS, Bits UI, TypeScript · 2026",
-    imageRatio: 1024 / 524,
+    imageRatio: 1024 / 526,
     image: "/projects/teras.png",
     imageAlt: "Teras student task and schedule management app login screen",
-    href: "https://github.com/Faurel30/TERAS-task-management",
+    liveUrl: "https://teras-task-management.vercel.app/",
+    repoUrl: "https://github.com/Faurel30/TERAS-task-management",
   },
   {
     id: "parve",
@@ -78,7 +84,7 @@ const PROJECTS: Project[] = [
     imageAlt: "PARVE digital parking and valet mobile app screen",
     imageFit: "contain",
     imageBg: "#151410",
-    href: "https://github.com/Faurel30/PARVE---PEMROGRAMAN-MOBILE-PROJECT",
+    repoUrl: "https://github.com/Faurel30/PARVE---PEMROGRAMAN-MOBILE-PROJECT",
   },
 ];
 
@@ -91,7 +97,17 @@ export function Projects({
   withHeadline = false,
   viewMoreVisible = false,
 }: ProjectsProps): ReactNode {
+  const [activeId, setActiveId] = useState<string | null>(null);
   const items = viewMoreVisible ? PROJECTS.slice(0, 4) : PROJECTS;
+
+  useEffect(() => {
+    if (!activeId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveId(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeId]);
 
   return (
     <section className="relative w-full">
@@ -110,7 +126,16 @@ export function Projects({
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 md:auto-rows-fr">
           {items.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              isOpen={activeId === project.id}
+              onToggle={() =>
+                setActiveId((prev) => (prev === project.id ? null : project.id))
+              }
+              onClose={() => setActiveId(null)}
+            />
           ))}
         </div>
 
@@ -136,95 +161,175 @@ export function Projects({
 function ProjectCard({
   project,
   index,
+  isOpen,
+  onToggle,
+  onClose,
 }: {
   project: Project;
   index: number;
+  isOpen: boolean;
+  onToggle: () => void;
+  onClose: () => void;
 }): ReactNode {
   const Icon = project.icon;
-  const card = (
-    <article className="project-card flex h-full cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
-      <header className="flex items-center gap-2.5 px-1 pt-2">
-        <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-background">
-          {project.iconImage ? (
-            <Image
-              src={project.iconImage}
-              alt={`${project.iconLabel} logo`}
-              width={32}
-              height={32}
-              className="h-full w-full object-cover"
-            />
-          ) : Icon ? (
-            <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
-          ) : null}
-        </span>
-        <span className="text-sm font-medium tracking-tight text-foreground">
-          {project.iconLabel}
-        </span>
-      </header>
+  const hasLinks = Boolean(project.liveUrl || project.repoUrl);
 
-      <div
-        className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
-        style={{
-          aspectRatio: project.imageRatio,
-          backgroundColor: project.imageBg,
-        }}
+  return (
+    <FadeIn delay={Math.min(index * 0.06, 0.3)} className="h-full">
+      <article
+        role={hasLinks ? "button" : undefined}
+        tabIndex={hasLinks ? 0 : undefined}
+        aria-expanded={hasLinks ? isOpen : undefined}
+        onClick={hasLinks ? onToggle : undefined}
+        onKeyDown={
+          hasLinks
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onToggle();
+                }
+              }
+            : undefined
+        }
+        className="project-card focus-ring flex h-full cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5"
       >
-        {project.imageFit === "contain" ? (
-          <div className="project-card__image-inner flex items-center justify-center p-2.5">
-            <div className="relative h-full aspect-[645/1024] overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10">
+        <header className="flex items-center gap-2.5 px-1 pt-2">
+          <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-background">
+            {project.iconImage ? (
+              <Image
+                src={project.iconImage}
+                alt={`${project.iconLabel} logo`}
+                width={32}
+                height={32}
+                className="h-full w-full object-cover"
+              />
+            ) : Icon ? (
+              <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
+            ) : null}
+          </span>
+          <span className="text-sm font-medium tracking-tight text-foreground">
+            {project.iconLabel}
+          </span>
+        </header>
+
+        <div
+          className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
+          style={{
+            aspectRatio: project.imageRatio,
+            backgroundColor: project.imageBg,
+          }}
+        >
+          {project.imageFit === "contain" ? (
+            <div className="project-card__image-inner flex items-center justify-center p-2.5">
+              <div className="relative h-full aspect-[645/1024] overflow-hidden rounded-xl shadow-lg ring-1 ring-white/10">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 200px, 40vw"
+                  className="object-cover"
+                  priority={index < 2}
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="project-card__image-inner">
               <Image
                 src={project.image}
                 alt={project.imageAlt}
                 fill
-                sizes="(min-width: 1024px) 200px, 40vw"
+                sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
                 className="object-cover"
                 priority={index < 2}
               />
             </div>
-          </div>
-        ) : (
-          <div className="project-card__image-inner">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
-              className="object-cover"
-              priority={index < 2}
-            />
-          </div>
-        )}
-      </div>
+          )}
 
-      <div className="flex flex-col gap-2.5 px-1 pb-1">
-        <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
-          {project.title}
-        </h3>
-        <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
-          {project.description}
+          <AnimatePresence>
+            {isOpen && hasLinks ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-black/70 p-4 backdrop-blur-md"
+              >
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onClose();
+                  }}
+                  aria-label="Close options"
+                  className="focus-ring absolute top-2.5 right-2.5 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white/90 transition-colors hover:bg-white/25 hover:text-white"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex flex-wrap items-center justify-center gap-2.5"
+                >
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="focus-ring inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-medium text-neutral-950 shadow-sm transition-transform hover:scale-[1.02] hover:bg-neutral-100"
+                    >
+                      <Globe className="h-4 w-4" aria-hidden="true" />
+                      <span>Visit Website</span>
+                      <ExternalLink
+                        className="h-3.5 w-3.5 opacity-60"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ) : null}
+
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className={
+                        project.liveUrl
+                          ? "focus-ring inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-medium text-white ring-1 ring-white/25 transition-all hover:scale-[1.02] hover:bg-white/25"
+                          : "focus-ring inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-medium text-neutral-950 shadow-sm transition-transform hover:scale-[1.02] hover:bg-neutral-100"
+                      }
+                    >
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                      <span>GitHub Repo</span>
+                      <ExternalLink
+                        className="h-3.5 w-3.5 opacity-60"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ) : null}
+                </motion.div>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </div>
+
+        <div className="flex flex-col gap-2.5 px-1 pb-1">
+          <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
+            {project.title}
+          </h3>
+          <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
+            {project.description}
+          </p>
+        </div>
+
+        <p className="mt-auto px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
+          {project.meta}
         </p>
-      </div>
-
-      <p className="mt-auto px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
-        {project.meta}
-      </p>
-    </article>
-  );
-
-  return (
-    <FadeIn delay={Math.min(index * 0.06, 0.3)} className="h-full">
-      {project.href ? (
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="focus-ring block h-full rounded-3xl"
-        >
-          {card}
-        </a>
-      ) : (
-        card
-      )}
+      </article>
     </FadeIn>
   );
 }
